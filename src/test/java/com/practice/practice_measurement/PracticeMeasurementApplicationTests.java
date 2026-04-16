@@ -1,59 +1,63 @@
 package com.practice.practice_measurement;
 
+import com.quantity.measurement.enums.LengthUnit;
+import com.quantity.measurement.models.QuantityLength;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PracticeMeasurementApplicationTests {
 
     @Test
-    void testFeetEquality_SameValue() {
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(1.0);
-        PracticeMeasurementApplication.Feet f2 = new PracticeMeasurementApplication.Feet(1.0);
-        assertEquals(f1, f2);
+    void testEquality_FeetToFeet_SameValue() {
+        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength q2 = new QuantityLength(1.0, LengthUnit.FEET);
+        assertEquals(q1, q2);
     }
 
     @Test
-    void testFeetInEquality_DifferentValue() {
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(1.0);
-        PracticeMeasurementApplication.Feet f2 = new PracticeMeasurementApplication.Feet(2.0);
-        assertNotEquals(f1, f2);
+    void testEquality_InchToInch_SameValue() {
+        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.INCH);
+        QuantityLength q2 = new QuantityLength(1.0, LengthUnit.INCH);
+        assertEquals(q1, q2);
     }
 
     @Test
-    void testInchesEquality_SameValue() {
-        PracticeMeasurementApplication.Inches i1 = new PracticeMeasurementApplication.Inches(1.0);
-        PracticeMeasurementApplication.Inches i2 = new PracticeMeasurementApplication.Inches(1.0);
-        assertEquals(i1, i2);
+    void testEquality_FeetToInch_EquivalentValue() {
+        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength q2 = new QuantityLength(12.0, LengthUnit.INCH);
+        assertEquals(q1, q2);
     }
 
     @Test
-    void testInchesInEquality_DifferentValue() {
-        PracticeMeasurementApplication.Inches i1 = new PracticeMeasurementApplication.Inches(1.0);
-        PracticeMeasurementApplication.Inches i2 = new PracticeMeasurementApplication.Inches(2.0);
-        assertNotEquals(i1, i2);
+    void testEquality_InchToFeet_EquivalentValue() {
+        QuantityLength q1 = new QuantityLength(12.0, LengthUnit.INCH);
+        QuantityLength q2 = new QuantityLength(1.0, LengthUnit.FEET);
+        assertEquals(q1, q2);
     }
 
     @Test
-    void testFeetNullComparison() {
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(1.0);
-        assertFalse(f1.equals(null));
+    void testEquality_FeetToFeet_DifferentValue() {
+        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength q2 = new QuantityLength(2.0, LengthUnit.FEET);
+        assertNotEquals(q1, q2);
     }
 
     @Test
-    void testInchesNullComparison() {
-        PracticeMeasurementApplication.Inches i1 = new PracticeMeasurementApplication.Inches(1.0);
-        assertFalse(i1.equals(null));
+    void testEquality_InchToInch_DifferentValue() {
+        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.INCH);
+        QuantityLength q2 = new QuantityLength(2.0, LengthUnit.INCH);
+        assertNotEquals(q1, q2);
     }
 
     @Test
-    void testFeetSameReference() {
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(1.0);
-        assertTrue(f1.equals(f1));
+    void testEquality_NullComparison() {
+        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.FEET);
+        assertFalse(q1.equals(null));
     }
 
     @Test
-    void testInchesSameReference() {
-        PracticeMeasurementApplication.Inches i1 = new PracticeMeasurementApplication.Inches(1.0);
-        assertTrue(i1.equals(i1));
+    void testEquality_SameReference() {
+        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.FEET);
+        assertTrue(q1.equals(q1));
     }
 }
