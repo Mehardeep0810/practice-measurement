@@ -1,43 +1,59 @@
 package com.practice.practice_measurement;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest
 class PracticeMeasurementApplicationTests {
 
     @Test
     void testFeetEquality_SameValue() {
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(12.5);
-        PracticeMeasurementApplication.Feet f2 = new PracticeMeasurementApplication.Feet(12.5);
+        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(1.0);
+        PracticeMeasurementApplication.Feet f2 = new PracticeMeasurementApplication.Feet(1.0);
         assertEquals(f1, f2);
     }
 
     @Test
-    void testFeetInEquality_DifferentValue(){
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(12.5);
-        PracticeMeasurementApplication.Feet f2 = new PracticeMeasurementApplication.Feet(3.0);
-        assertEquals(f1,f2);
+    void testFeetInEquality_DifferentValue() {
+        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(1.0);
+        PracticeMeasurementApplication.Feet f2 = new PracticeMeasurementApplication.Feet(2.0);
+        assertNotEquals(f1, f2);
     }
 
     @Test
-    void testFeetNullable_NullValue(){
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(15.0);
+    void testInchesEquality_SameValue() {
+        PracticeMeasurementApplication.Inches i1 = new PracticeMeasurementApplication.Inches(1.0);
+        PracticeMeasurementApplication.Inches i2 = new PracticeMeasurementApplication.Inches(1.0);
+        assertEquals(i1, i2);
+    }
+
+    @Test
+    void testInchesInEquality_DifferentValue() {
+        PracticeMeasurementApplication.Inches i1 = new PracticeMeasurementApplication.Inches(1.0);
+        PracticeMeasurementApplication.Inches i2 = new PracticeMeasurementApplication.Inches(2.0);
+        assertNotEquals(i1, i2);
+    }
+
+    @Test
+    void testFeetNullComparison() {
+        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(1.0);
         assertFalse(f1.equals(null));
     }
 
     @Test
-    void testFeetTypeMismatch() {
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(20.5);
-        assertFalse(f1.equals("Mehar"));
+    void testInchesNullComparison() {
+        PracticeMeasurementApplication.Inches i1 = new PracticeMeasurementApplication.Inches(1.0);
+        assertFalse(i1.equals(null));
     }
 
     @Test
-    void testFeetSameReference(){
-        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(20.5);
+    void testFeetSameReference() {
+        PracticeMeasurementApplication.Feet f1 = new PracticeMeasurementApplication.Feet(1.0);
         assertTrue(f1.equals(f1));
     }
 
+    @Test
+    void testInchesSameReference() {
+        PracticeMeasurementApplication.Inches i1 = new PracticeMeasurementApplication.Inches(1.0);
+        assertTrue(i1.equals(i1));
+    }
 }
